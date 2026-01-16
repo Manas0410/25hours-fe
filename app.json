@@ -1,15 +1,19 @@
 {
   "expo": {
-    "name": "25hour-fe",
-    "slug": "25hour-fe",
-    "version": "1.0.0",
+    "name": "25hour",
+    "slug": "25hour",
+    "version": "1.2.3",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "25hourfe",
+    "scheme": "hours25",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.manas0410.25hour",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -38,11 +42,19 @@
             "backgroundColor": "#000000"
           }
         }
-      ]
+      ],
+      "expo-build-properties",
+      "expo-secure-store"
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "20170f07-5a31-4135-b4f7-8da3d7806715"
+      }
     }
   }
 }

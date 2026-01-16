@@ -1,24 +1,52 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import { Stack } from "expo-router";
+import { StatusBar } from "expo-status-bar";
+import React from "react";
+import "react-native-reanimated";
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { ToastProvider } from "@/components/ui/toast";
+import GlobalContextProvider from "@/contexts/global-context-provider";
+import { OnboardingProvider } from "@/contexts/onboarding-context";
+import { PaletteProvider } from "@/contexts/palette-context";
+import { ThemeProvider } from "@/theme/theme-provider";
+import { ClerkProvider } from "@clerk/clerk-expo";
+import { tokenCache } from "@clerk/clerk-expo/token-cache";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 
 export const unstable_settings = {
-  anchor: '(tabs)',
+  anchor: "(tabs)",
 };
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <ClerkProvider tokenCache={tokenCache}>
+        <PaletteProvider>
+          <ThemeProvider>
+            <OnboardingProvider>
+              <ToastProvider>
+                <GlobalContextProvider>
+                  <Stack>
+                    <Stack.Screen
+                      name="(tabs)"
+                      options={{ headerShown: false }}
+                    />
+                    <Stack.Screen
+                      name="(auth)"
+                      options={{ headerShown: false }}
+                    />
+                    <Stack.Screen
+                      name="modal"
+                      options={{ presentation: "modal", title: "Modal" }}
+                    />
+                  </Stack>
+
+                  <StatusBar style="light" />
+                </GlobalContextProvider>
+              </ToastProvider>
+            </OnboardingProvider>
+          </ThemeProvider>
+        </PaletteProvider>
+      </ClerkProvider>
+    </GestureHandlerRootView>
   );
 }
